@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sammy Store | Premium Lifestyle Essentials</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f6f2;
+    color: #172923;
+}
+
+.announcement {
+    background: #19382c;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+header {
+    background: white;
+    padding: 24px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #779477;
+}
+
+nav a {
+    color: #172923;
+    text-decoration: none;
+    margin: 0 14px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #779477;
+}
+
+button, .shop-btn {
+    border: none;
+    background: #214c3c;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button:hover, .shop-btn:hover {
+    background: #386c56;
+}
+
+.hero {
+    min-height: 480px;
+    padding: 100px 8%;
+    color: white;
+    background:
+        radial-gradient(ellipse at 90% 30%,
+        #8b9b72, transparent 55%),
+        linear-gradient(120deg, #132d25, #42644e);
+}
+
+.hero small {
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    margin: 20px 0;
+    line-height: 1.05;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero .shop-btn {
+    background: #e6d7ad;
+    color: #18382d;
+    display: inline-block;
+}
+
+.benefits {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #e8ede4;
+    padding: 25px;
+    font-size: 14px;
+}
+
+.section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title small {
+    color: #66836e;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    margin-top: 12px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(240px, 1fr)
+    );
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 18px #00000009;
+    transition: transform 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+}
+
+.product-image {
+    height: 220px;
+    display: grid;
+    place-items: center;
+    background: #e8e5dc;
+    border-radius: 8px;
+}
+
+.product-image svg {
+    width: 140px;
+    height: 140px;
+}
+
+.product h3 {
+    margin: 18px 0 10px;
+}
+
+.product p {
+    color: #68766d;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.price {
+    font-size: 23px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.product button {
+    width: 100%;
+}
+
+.about {
+    background: #e8ede4;
+    text-align: center;
+    padding: 65px 10%;
+}
+
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+.newsletter {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.newsletter h2 {
+    margin-bottom: 15px;
+}
+
+.newsletter input {
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: min(300px, 90%);
+    margin: 15px 5px;
+}
+
+footer {
+    background: #18382d;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    line-height: 2;
+}
+
+#notification {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #214c3c;
+    color: white;
+    padding: 16px 25px;
+    border-radius: 8px;
+    display: none;
+    z-index: 100;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero {
+        padding: 70px 6%;
+        min-height: 400px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+    COMPLIMENTARY SHIPPING ON ORDERS OVER $100
+</div>
+
+<header>
+    <div class="logo">SAMMY<span>.</span>STORE</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button onclick="viewCart()">
+        Shopping Bag (<span id="cart">0</span>)
+    </button>
+</header>
+
+<section class="hero">
+    <small>THE EVERYDAY COLLECTION</small>
+
+    <h1>Elevate your<br>everyday.</h1>
+
+    <p>
+        Discover thoughtfully selected essentials.<br>
+        Modern style. Exceptional quality.
+    </p>
+
+    <a href="#products" class="shop-btn">
+        Explore Collection &rarr;
+    </a>
+</section>
+
+<div class="benefits">
+    <span>&#10003; Premium Quality</span>
+    <span>&#10003; Fast Delivery</span>
+    <span>&#10003; Secure Shopping</span>
+    <span>&#10003; Customer Support</span>
+</div>
+
+<section class="section" id="products">
+
+    <div class="section-title">
+        <small>CURATED FOR YOU</small>
+        <h2>Trending Essentials</h2>
+    </div>
+
+    <div class="products">
+
+        <article class="product">
+            <div class="product-image">
+                <svg viewBox="0 0 100 100">
+                    <path d="M20 53V40a30 30 0 0 1 60 0v13"
+                          fill="none" stroke="#303b37"
+                          stroke-width="8"/>
+                    <rect x="12" y="43" width="22"
+                          height="40" rx="9" fill="#263c34"/>
+                    <rect x="66" y="43" width="22"
+                          height="40" rx="9" fill="#263c34"/>
+                </svg>
+            </div>
+            <h3>Studio Headphones</h3>
+            <p>Premium wireless audio with exceptional comfort.</p>
+            <div class="price">$89.99</div>
+            <button onclick="addToCart('Studio Headphones',89.99)">
+                Add to Bag
+            </button>
+        </article>
+
+        <article class="product">
+            <div class="product-image" style="background:#e1e7e2">
+                <svg viewBox="0 0 100 100">
+                    <rect x="38" y="0" width="24" height="100"
+                          rx="8" fill="#566b60"/>
+                    <rect x="25" y="24" width="50" height="53"
+                          rx="13" fill="#26372e"/>
+                    <rect x="30" y="29" width="40" height="43"
+                          rx="9" fill="#111d19"/>
+                    <text x="50" y="54" fill="#d6e7d4"
+                          font-size="12" text-anchor="middle">
+                        10:09
+                    </text>
+                </svg>
+            </div>
+            <h3>Urban Smartwatch</h3>
+            <p>Stay connected and track your daily activities.</p>
+            <div class="price">$129.99</div>
+            <button onclick="addToCart('Urban Smartwatch',129.99)">
+                Add to Bag
+            </button>
+        </article>
+
+        <article class="product">
+            <div class="product-image" style="background:#e8dfd0">
+                <svg viewBox="0 0 100 100">
+                    <path d="M38 24V17Q50 5 62 17V24"
+                          stroke="#5d4732" stroke-width="5"
+                          fill="none"/>
+                    <rect x="23" y="21" width="54" height="68"
+                          rx="15" fill="#a68b64"/>
+                    <rect x="30" y="55" width="40" height="27"
+                          rx="7" fill="#80684b"/>
+                    <path d="M32 61H68" stroke="#d9c6a6"
+                          stroke-width="2"/>
+                </svg>
+            </div>
+            <h3>Everyday Backpack</h3>
+            <p>Designed for work, travel and everyday adventures.</p>
+            <div class="price">$59.99</div>
+            <button onclick="addToCart('Everyday Backpack',59.99)">
+                Add to Bag
+            </button>
+        </article>
+
+        <article class="product">
+            <div class="product-image" style="background:#e2e5dc">
+                <svg viewBox="0 0 100 100">
+                    <rect x="37" y="8" width="26" height="15"
+                          rx="4" fill="#233c30"/>
+                    <rect x="29" y="20" width="42" height="73"
+                          rx="13" fill="#72927b"/>
+                    <rect x="29" y="43" width="42" height="25"
+                          fill="#d4dfcc"/>
+                </svg>
+            </div>
+            <h3>Insulated Water Bottle</h3>
+            <p>Keep your drinks fresh throughout your day.</p>
+            <div class="price">$29.99</div>
+            <button onclick="addToCart('Water Bottle',29.99)">
+                Add to Bag
+            </button>
+        </article>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>Designed for Modern Living</h2>
+    <p>
+        At Sammy Store, we believe everyday essentials should
+        combine quality, functionality and timeless design.
+        Our collection brings together thoughtfully selected
+        products for your lifestyle, work and adventures.
+    </p>
+</section>
+
+<section class="newsletter" id="contact">
+    <h2>Join Our Community</h2>
+    <p>Discover new collections and exclusive offers.</p>
+
+    <form onsubmit="subscribe(event)">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+    </form>
+
+    <p>This is a demonstration. No information is submitted.</p>
+</section>
+
+<footer>
+    <h2>SAMMY.STORE</h2>
+    <p>Your lifestyle, upgraded.</p>
+    <p>Powered by Amazon EC2 and Apache</p>
+    <p>AWS Console DevOps Project | Version 1.0</p>
+    <p>&copy; 2026 Sammy Store. Demonstration website.</p>
+</footer>
+
+<div id="notification"></div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push(name);
+    total += price;
+    document.getElementById("cart").textContent = cart.length;
+    notify(name + " added to your bag!");
+}
+
+function viewCart() {
+    if (cart.length === 0) {
+        alert("Your shopping bag is empty.");
+        return;
+    }
+
+    alert(
+        "Your Shopping Bag\n\n" +
+        cart.join("\n") +
+        "\n\nTotal: $" + total.toFixed(2) +
+        "\n\nDemo store only. No payments accepted."
+    );
+}
+
+function notify(message) {
+    const box = document.getElementById("notification");
+    box.textContent = message;
+    box.style.display = "block";
+
+    setTimeout(function() {
+        box.style.display = "none";
+    }, 3000);
+}
+
+function subscribe(event) {
+    event.preventDefault();
+    notify("Demo subscription successful!");
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
